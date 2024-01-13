@@ -4,6 +4,11 @@
 	"description": "This hunt is for Praxis recruiting events.",
 	"startDate": "January 31, 2023, 4:00 PM",
 	"endDate": "January 31, 2023 7:00 PM",
+        "venueName: "Praxis HQ",
+        "venueLocation": {
+            "type" "Point",
+            "coordinates": [39.12, -76.77]
+         }
 	"teams": [{
 		"teamId": 1,
 		"name": "team name",
