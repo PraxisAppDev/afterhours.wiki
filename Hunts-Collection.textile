@@ -12,7 +12,7 @@
       },
       "challenges": [
           {
-	      "_id": "challengeId",
+	      "_id": "1",
 	      "sequence": 1,
 	      "description": "Number of Prime Contracts in Company MPO Portfolio",
 	      "clue": "hunt1_challenge1_clue.jpg",
@@ -50,12 +50,14 @@
                   "challengeId": 1,
                   "solved": yes,
                   "elaspsedTime": 3,
+                  "answerAttempts": 1,
                   "score": 20
               },
               {
                   "challengeId": 2,
                   "solved": yes,
                   "elaspsedTime": 10,
+                  "answerAttempts": 2,
                   "score": 50
               }
           ]
