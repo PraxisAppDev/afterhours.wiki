@@ -9,23 +9,22 @@
       "venueLocation": {
           "type" "Point",
           "coordinates": [39.12, -76.77]
-      }
+      },
+      "teams": [{
+          "_id": "teamId",
+	  "name": "team name",
+          "teamLead": "playerId",
+	  "players": [{
+	      "playerId": 1,
+              "name": "player 1",
+	      "email": "player1@gmail.com"
+	  },
+	  {
+	      "playerId": 2,
+	      "name": "player 2",
+	      "email": "player2@gmail.com"
+	  }],
 
-	"teams": [{
-		"_id": "teamId",
-		"name": "team name",
-                "teamLead": "playerId",
-		"players": [{
-				"playerId": 1,
-				"name": "player 1",
-				"email": "player1@gmail.com"
-			},
-			{
-				"playerId": 2,
-				"name": "player 2",
-				"email": "player2@gmail.com"
-			}
-		],
                 "challenges": [{
 			"challengeId": 1,
 			"sequence": 1,
