@@ -15,7 +15,14 @@
 	      "_id": "6177f42d3b85b79de0afae2d",
 	      "sequence": 1,
 	      "description": "Number of Prime Contracts in Company MPO Portfolio",
-	      "clue": "hunt1_challenge1_clue.jpg",
+	      "clues": [
+                  {
+                     "hint": "hunt_challenge_clue1.jpg"
+                  },
+                  {
+                      "hint": "hunt_challenge_clue2.jpg"
+                  } 
+              ], 
 	      "difficulty": 3,
               "solution": "8"
           },
@@ -23,7 +30,14 @@
 	      "_id": "6177f42d3b85b79de0afae2d",
               "sequence": 2,
   	      "description": "Company Locations",
-	      "clue": "hunt1_challenge2_clue.jpg",
+	      "clues": [
+                  {
+                     "hint": "hunt_challenge_clue1.jpg"
+                  },
+                  {
+                      "hint": "hunt_challenge_clue2.jpg"
+                  } 
+              ], 
               "difficulty": 1,
 	      "solution": "Annapolis Junction"
 	  }
