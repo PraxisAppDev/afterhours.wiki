@@ -1,15 +1,16 @@
 {
-    "hunt": {
-        "_id": "huntId",
-        "name": "Explore Praxis",
-	"description": "This hunt is for Praxis recruiting events.",
-        "startDate": ISODate("2024-02-19T10:30:00Z"),
-        "endDate": ISODate("2024-02-19T12:30:00Z"),
-	"venueName: "Praxis HQ",
-        "venueLocation": {
-            "type" "Point",
-            "coordinates": [39.12, -76.77]
-        }
+  "hunt": {
+      "_id": "huntId",
+      "name": "Explore Praxis",
+      "description": "This hunt is for Praxis recruiting events.",
+      "startDate": ISODate("2024-02-19T10:30:00Z"),
+      "endDate": ISODate("2024-02-19T12:30:00Z"),
+      "venueName: "Praxis HQ",
+      "venueLocation": {
+          "type" "Point",
+          "coordinates": [39.12, -76.77]
+      }
+
 	"teams": [{
 		"_id": "teamId",
 		"name": "team name",
