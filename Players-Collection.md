@@ -12,8 +12,10 @@
             "subType": "00"
           }
         }
-     }
-  "history: {
-  }
+     },
+     "history": [{
+         "huntId": 1
+	}
+     ]
   }
 }
