@@ -14,7 +14,7 @@
           {
 	      "_id": "challengeId",
 	      "sequence": 1,
-	      "description": "Number of Prime Contracts in Praxis MPO Portfolio",
+	      "description": "Number of Prime Contracts in Company MPO Portfolio",
 	      "clue": "hunt1_challenge1_clue.jpg",
 	      "difficulty": 3,
               "solution": "8"
@@ -22,7 +22,7 @@
 	  {
 	      "_id": 2,
               "sequence": 2,
-  	      "description": "Praxis Locations",
+  	      "description": "Company Locations",
 	      "clue": "hunt1_challenge2_clue.jpg",
               "difficulty": 1,
 	      "solution": "Annapolis Junction"
@@ -37,19 +37,15 @@
               {
 	          "playerId": 1,
                   "name": "player 1",
-	          "email": "player1@gmail.com",
-                  "teamLeader": true
+	          "teamLeader": true
 	      },
 	      {
 	          "playerId": 2,
 	          "name": "player 2",
-	          "email": "player2@gmail.com",
-                  "teamLeader": false
+	          "teamLeader": false
 	      }
           ]
         }
- 
       ]
- 
   }
 }
