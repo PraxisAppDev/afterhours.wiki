@@ -4,6 +4,7 @@
      "name": "Player 1",
      "email": "player1@gmail.com",
      "phone": "555-555-5555",
+     "password": "482c811da5d5b4bc6d497ffa98491e38",   
      "picture": {
         "filename": "picture_filename.jpg",
         "data": {
@@ -14,7 +15,10 @@
         }
      },
      "history": [{
-         "huntId": 1
+          "huntId": 1,
+        },
+        {
+          "huntId": 2
 	}
      ]
   }
