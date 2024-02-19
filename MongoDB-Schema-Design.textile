@@ -1,5 +1,6 @@
 {
     "hunt": {
+        "_id": "huntId",
         "name": "Explore Praxis",
 	"description": "This hunt is for Praxis recruiting events.",
         "startDate": ISODate("2024-02-19T10:30:00Z"),
@@ -10,17 +11,18 @@
             "coordinates": [39.12, -76.77]
         }
 	"teams": [{
-		"teamId": 1,
+		"_id": "teamId",
 		"name": "team name",
+                "teamLead": "playerId",
 		"players": [{
 				"playerId": 1,
-				"name": "JimZ",
-				"email": "jmzombek@praxiseng.com"
+				"name": "player 1",
+				"email": "player1@gmail.com"
 			},
 			{
 				"playerId": 2,
-				"name": "Lisa",
-				"email": "lfchang@praxiseng.com"
+				"name": "player 2",
+				"email": "player2@gmail.com"
 			}
 		],
                 "challenges": [{
