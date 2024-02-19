@@ -43,7 +43,18 @@
 	      "name": "player 2",
 	      "email": "player2@gmail.com",
               "teamLeader": false
-	  }
+	  },
+          "challengeResults": [{
+              "challengeId": 1,
+              "solved": yes,
+              "elaspsedTime": 3,
+              "score": 20
+              },
+              "challengeId": 2,
+              "solved": yes,
+              "elaspsedTime": 10,
+              "score": 50
+          ]
      ]
   }
 }
