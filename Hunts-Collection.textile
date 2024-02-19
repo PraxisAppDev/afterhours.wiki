@@ -5,9 +5,9 @@
       "description": "This hunt is for Company recruiting events.",
       "startDate": "2024-02-19T10:30:00Z",
       "endDate": "2024-02-19T12:30:00Z",
-      "venueName: "Company HQ",
+      "venueName": "Company HQ",
       "venueLocation": {
-          "type" "Point",
+          "type": "Point",
           "coordinates": [39.12, -76.77]
       },
       "challenges": [
@@ -44,16 +44,19 @@
 	      "email": "player2@gmail.com",
               "teamLeader": false
 	  },
-          "challengeResults": [{
-              "challengeId": 1,
-              "solved": yes,
-              "elaspsedTime": 3,
-              "score": 20
+          "challengeResults": [
+              {
+                  "challengeId": 1,
+                  "solved": yes,
+                  "elaspsedTime": 3,
+                  "score": 20
               },
-              "challengeId": 2,
-              "solved": yes,
-              "elaspsedTime": 10,
-              "score": 50
+              {
+                  "challengeId": 2,
+                  "solved": yes,
+                  "elaspsedTime": 10,
+                  "score": 50
+              }
           ]
      ]
   }
