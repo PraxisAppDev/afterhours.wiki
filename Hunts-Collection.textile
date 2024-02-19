@@ -28,36 +28,28 @@
 	      "solution": "Annapolis Junction"
 	  }
       ],
-      "teams": [{
+      "teams": [
+        {
           "_id": "teamId",
 	  "name": "team name",
           "teamLead": "playerId",
-	  "players": [{
-	      "playerId": 1,
-              "name": "player 1",
-	      "email": "player1@gmail.com",
-              "teamLeader": true
-	  },
-	  {
-	      "playerId": 2,
-	      "name": "player 2",
-	      "email": "player2@gmail.com",
-              "teamLeader": false
-	  },
-          "challengeResults": [
+	  "players": [
               {
-                  "challengeId": 1,
-                  "solved": yes,
-                  "elaspsedTime": 3,
-                  "score": 20
-              },
-              {
-                  "challengeId": 2,
-                  "solved": yes,
-                  "elaspsedTime": 10,
-                  "score": 50
-              }
+	          "playerId": 1,
+                  "name": "player 1",
+	          "email": "player1@gmail.com",
+                  "teamLeader": true
+	      },
+	      {
+	          "playerId": 2,
+	          "name": "player 2",
+	          "email": "player2@gmail.com",
+                  "teamLeader": false
+	      }
           ]
-     ]
+        }
+ 
+      ]
+ 
   }
 }
