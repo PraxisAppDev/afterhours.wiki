@@ -1,6 +1,6 @@
 {
   "hunt": {
-      "_id": "huntId",
+      "_id": "6177f42d3b85b79de0afae2d",
       "name": "Explore Company",
       "description": "This hunt is for Company recruiting events.",
       "startDate": "2024-02-19T10:30:00Z",
@@ -12,7 +12,7 @@
       },
       "challenges": [
           {
-	      "_id": "1",
+	      "_id": "6177f42d3b85b79de0afae2d",
 	      "sequence": 1,
 	      "description": "Number of Prime Contracts in Company MPO Portfolio",
 	      "clue": "hunt1_challenge1_clue.jpg",
@@ -20,7 +20,7 @@
               "solution": "8"
           },
 	  {
-	      "_id": 2,
+	      "_id": "6177f42d3b85b79de0afae2d",
               "sequence": 2,
   	      "description": "Company Locations",
 	      "clue": "hunt1_challenge2_clue.jpg",
@@ -30,31 +30,31 @@
       ],
       "teams": [
         {
-          "_id": "teamId",
+          "_id": "6177f42d3b85b79de0afae2d",
 	  "name": "team name",
-          "teamLead": "playerId",
+          "teamLead": "6177f42d3b85b79de0afae2d",
 	  "players": [
               {
-	          "playerId": 1,
+	          "playerId": "6177f42d3b85b79de0afae2d",
                   "name": "player 1",
 	          "teamLeader": true
 	      },
 	      {
-	          "playerId": 2,
+	          "playerId": "6177f42d3b85b79de0afae2d",
 	          "name": "player 2",
 	          "teamLeader": false
 	      }
           ],
           "challengeResults": [
               {
-                  "challengeId": 1,
+                  "challengeId": "6177f42d3b85b79de0afae2d",
                   "solved": yes,
                   "elaspsedTime": 3,
                   "answerAttempts": 1,
                   "score": 20
               },
               {
-                  "challengeId": 2,
+                  "challengeId": "6177f42d3b85b79de0afae2d",
                   "solved": yes,
                   "elaspsedTime": 10,
                   "answerAttempts": 2,
