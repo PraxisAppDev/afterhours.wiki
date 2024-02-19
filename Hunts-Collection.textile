@@ -10,6 +10,24 @@
           "type" "Point",
           "coordinates": [39.12, -76.77]
       },
+      "challenges": [
+          {
+	      "_id": "challengeId",
+	      "sequence": 1,
+	      "description": "Number of Prime Contracts in Praxis MPO Portfolio",
+	      "clue": "hunt1_challenge1_clue.jpg",
+	      "difficulty": 3,
+              "solution": "8"
+          },
+	  {
+	      "_id": 2,
+              "sequence": 2,
+  	      "description": "Praxis Locations",
+	      "clue": "hunt1_challenge2_clue.jpg",
+              "difficulty": 1,
+	      "solution": "Annapolis Junction"
+	  }
+      ],
       "teams": [{
           "_id": "teamId",
 	  "name": "team name",
@@ -25,25 +43,7 @@
 	      "name": "player 2",
 	      "email": "player2@gmail.com",
               "teamLeader": false
-	  }],
-          "challenges": [
-              {
-	          "_id": "challengeId",
-	          "sequence": 1,
-	          "description": "Number of Prime Contracts in Praxis MPO Portfolio",
-	          "clue": "hunt1_challenge1_clue.jpg",
-	          "difficulty": 3,
-                  "solution": "8"
-              },
-	      {
-	          "_id": 2,
-		  "sequence": 2,
-		  "description": "Praxis Locations",
-		  "clue": "hunt1_challenge2_clue.jpg",
-		  "difficulty": 1,
-		  "solution": "Annapolis Junction"
-	      }
-          ]
-    }
+	  }
+     ]
+  }
 }
-
