@@ -1,3 +1,4 @@
+```json
 {
   "player": {
      "_id": "6177f42d3b85b79de0afae2d",
