@@ -22,11 +22,14 @@
               },
 	      "clues": [
                   {
-                     "hint": "hunt_challenge_clue1.jpg"
+                      "type": "image",
+                      "value": "se url"
                   },
                   {
-                      "hint": "hunt_challenge_clue2.jpg"
-                  } 
+                      "type": "image",
+                      "value": "se url"
+ 
+                  }
               ], 
 	      "difficulty": 3,
               "solution": "8"
@@ -39,13 +42,16 @@
                   "type": "string",
                   "value": "this is a hint"
               },
-	      "clues": [
+	       "clues": [
                   {
-                     "hint": "hunt_challenge_clue1.jpg"
+                      "type": "image",
+                      "value": "se url"
                   },
                   {
-                      "hint": "hunt_challenge_clue2.jpg"
-                  } 
+                      "type": "image",
+                      "value": "se url"
+ 
+                  }
               ], 
               "difficulty": 1,
 	      "solution": "Annapolis Junction"
