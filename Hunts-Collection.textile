@@ -16,6 +16,10 @@
 	      "_id": "6177f42d3b85b79de0afae2d",
 	      "sequence": 1,
 	      "description": "Number of Prime Contracts in Company MPO Portfolio",
+              "hint": {
+                  "type": "image",
+                  "value": "s3 url"
+              },
 	      "clues": [
                   {
                      "hint": "hunt_challenge_clue1.jpg"
@@ -31,6 +35,10 @@
 	      "_id": "6177f42d3b85b79de0afae2d",
               "sequence": 2,
   	      "description": "Company Locations",
+              "hint": {
+                  "type": "string",
+                  "value": "this is a hint"
+              },
 	      "clues": [
                   {
                      "hint": "hunt_challenge_clue1.jpg"
@@ -80,4 +88,3 @@
       ]
   }
 }
-```
