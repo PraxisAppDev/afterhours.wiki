@@ -59,12 +59,10 @@
 	  "players": [
               {
 	          "playerId": "6177f42d3b85b79de0afae2d",
-                  "name": "player 1",
-	          "teamLeader": true
+                  "teamLeader": true
 	      },
 	      {
 	          "playerId": "6177f42d3b85b79de0afae2d",
-	          "name": "player 2",
 	          "teamLeader": false
 	      }
           ],
