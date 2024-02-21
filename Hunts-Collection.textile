@@ -23,15 +23,15 @@
 	      "clues": [
                   {
                       "type": "image",
-                      "value": "se url"
+                      "value": "s3 url"
                   },
                   {
                       "type": "image",
-                      "value": "se url"
+                      "value": "s3 url"
  
                   }
               ], 
-	      "difficulty": 3,
+	      "difficulty": "3",
               "solution": "8"
           },
 	  {
@@ -78,13 +78,15 @@
                   "solved": yes,
                   "elaspsedTime": 3,
                   "answerAttempts": 1,
+                  "hintsViewed":1,
                   "score": 20
               },
               {
                   "challengeId": "6177f42d3b85b79de0afae2d",
                   "solved": yes,
-                  "elaspsedTime": 10,
-                  "answerAttempts": 2,
+                  "elaspsedTime":10,
+                  "answerAttempts":2,
+                  "hintsViewed":1,
                   "score": 50
               }
           ]
