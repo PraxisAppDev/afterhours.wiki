@@ -1,6 +1,6 @@
 ```
-{
-  "hunt": {
+[
+     {
       "_id": "6177f42d3b85b79de0afae2d",
       "name": "Explore Company",
       "description": "This hunt is for Company recruiting events.",
@@ -93,5 +93,5 @@
         }
       ]
   }
-}
+]
 ```
