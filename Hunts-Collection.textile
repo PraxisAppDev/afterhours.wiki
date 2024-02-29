@@ -32,7 +32,8 @@
                   }
               ], 
 	      "difficulty": "3",
-              "solution": "8"
+              "solution": "8",
+              "default_text": "Type in an integer"
           },
 	  {
 	      "_id": "6177f42d3b85b79de0afae2d",
