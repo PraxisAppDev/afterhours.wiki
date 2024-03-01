@@ -768,9 +768,7 @@ class QRCodeIdResponse(BaseModel):
     type: str = Field("qr_code_id_response", const=True, description="Response type")
     correctId: str = Field(..., min_length=16, max_length=255, description="Correct QR code ID")
 
-class Response(BaseModel):
-    __root__: Union[StringResponse, StringSetMatchedResponse, MultipleChoiceResponse, 
-                    NumberResponse, NumberRangeResponse, DateTimeResponse, QRCodeIdResponse]
+Response = Union[StringResponse, StringSetMatchedResponse, MultipleChoiceResponse, NumberResponse, NumberRangeResponse, DateTimeResponse, QRCodeIdResponse]
                     
 class Sequence(BaseModel):
     num: int = Field(..., description="Sequence number")
