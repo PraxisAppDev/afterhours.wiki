@@ -1,14 +1,14 @@
-The main goals of the socket API are (in this order):
+**The main goals of the socket API are (in this order):**
 - Minimize time spent programming the application
 - Minimize latency to the end user (changes made should propagate as fast as possible)
 - Minimize the load on the server side
 
-The main ways that we can achieve these goals are:
+**The main ways that we can achieve these goals are:**
 - Reuse connections where possible to avoid the latency associated with setting up new connections, as long as the size of the data being sent is not large
 - Use language or database level mechanisms to track listeners when possible instead of making our own
 - Stick with data formats everyone on the team can be expected to know about
 
-Potential disadvantages of the below approach:
+**Potential (but minor) disadvantages of the below approach:**
 - Our OpenAPI docs will not allow making requests through the websocket handler directly as they do for other regular handlers, mostly because OpenAPI doesn’t really support any non-janky forms of duplex async communication. There aren’t many ways around this. That said, the OpenAPI spec will mention a websocket endpoint with some version of this document embedded or linked, so very little is lost.
 	- We can also still use Pydantic on the server side and Dart on the client side to create data models.
 
