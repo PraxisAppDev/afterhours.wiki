@@ -106,7 +106,7 @@ The client can register a listener by sending the following message
 - requestId: see above
 - listenTo: one of the below
 	- {type: "upcomingHunts"}: listen for upcoming hunts
-	- {type: "huntTeams", includeMembers: \<boolean\>, include: \['members', 'memberProfiles', 'questionsSolvedData']}: listen for teams currently in the hunt
+	- {type: "huntTeams", include: \['members', 'memberProfiles', 'questionsSolvedData']}: listen for teams currently in the hunt
 	- {type: "huntTeam", team: "\<object id\>", include: \['members',  'memberProfiles']}: listen for teams currently in the hunt. Also return additional info based on the contents of `include`.
 	- {type: "huntQuestionStatus", team: "\<object id\>", include: \['question', 'hintsRequested'\]}: listen for the current question status, optionally including the question itself and the hints that the team has requested (only the hints that the team has explicitly requested)
 	- {type: "teamJoinRequests", team: "\<object id\>"}: listen to the current set of join requests for a team. Returns the profile of each player on the list of join requests as well as an ID for each join request. This API must validate first that the user that originally authenticated under this socket does in fact have access to view the join requests for the team mentioned (i.e. is the team leader). This is a good first candidate for `partialSync` if it gets implemented, but I don't think it needs to use partialSync.
@@ -156,7 +156,7 @@ This is optional because we could technically implement the same functionality w
 - requestId: see above
 - listenTo: one of the below
 	- {type: "upcomingHunts"}: listen for upcoming hunts
-	- {type: "huntTeams", includeMembers: \<boolean\>, include: \['members', 'memberProfiles', 'questionsSolvedData']}: listen for teams currently in the hunt
+	- {type: "huntTeams", include: \['members', 'memberProfiles', 'questionsSolvedData']}: listen for teams currently in the hunt
 	- {type: "huntTeam", team: "\<object id\>", include: \['members',  'memberProfiles']}: listen for teams currently in the hunt. Also return additional info based on the contents of `include`.
 	- {type: "huntQuestionStatus", team: "\<object id\>", include: \['question', 'hintsRequested'\]}: listen for the current question status, optionally including the question itself and the hints that the team has requested (only the hints that the team has explicitly requested)
 	- {type: "teamJoinRequests", team: "\<object id\>"}: listen to the current set of join requests for a team. Returns the profile of each player on the list of join requests as well as an ID for each join request. This API must validate first that the user that originally authenticated under this socket does in fact have access to view the join requests for the team mentioned (i.e. is the team leader).
