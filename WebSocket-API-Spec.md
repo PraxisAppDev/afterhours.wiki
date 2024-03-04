@@ -72,7 +72,7 @@ After a failure response, the server terminates the connection. The below messag
 - Pydantic models:
 ```python
 from pydantic import BaseModel
-from typing import Literal
+from typing import Literal, Union
 from enum import Enum
 
 class InitResponseBase(BaseModel):
@@ -88,6 +88,7 @@ class ErrorMessage(str, Enum):
 class InitResponseFailure(InitResponseBase):
     errorMessage: ErrorMessage
 
+initResponse = Union[InitResponseSuccess, InitResponseFailure]
 ```
 
 </details>
