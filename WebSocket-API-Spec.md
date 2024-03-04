@@ -39,7 +39,7 @@ The client starts by setting up a websocket using the secure websocket protocol 
 ```python
 from pydantic import BaseModel
 from typing import Literal
-class HuntData(BaseModel):
+class InitMessage(BaseModel):
     type: Literal["init"]
     version: int
     authToken: str
@@ -75,20 +75,20 @@ from pydantic import BaseModel
 from typing import Literal, Union
 from enum import Enum
 
-class InitResponseBase(BaseModel):
+class InitResponseBaseMessage(BaseModel):
     type: Literal["initResponse"]
     success: bool
-class InitResponseSuccess(InitResponseBase):
+class InitResponseSuccessMessage(InitResponseBaseMessage):
     pass
 class ErrorMessage(str, Enum):
     INVALID_REQUEST = "INVALID_REQUEST"
     INVALID_TOKEN = "INVALID_TOKEN"
     UPGRADE_API_VERSION = "UPGRADE_API_VERSION"
     INVALID_API_VERSION = "INVALID_API_VERSION"
-class InitResponseFailure(InitResponseBase):
+class InitResponseFailureMessage(InitResponseBaseMessage):
     errorMessage: ErrorMessage
 
-initResponse = Union[InitResponseSuccess, InitResponseFailure]
+InitResponseMessage = Union[InitResponseSuccess, InitResponseFailure]
 ```
 
 </details>
@@ -107,11 +107,84 @@ The client can register a listener by sending the following message
 	- {type: "newTeamJoinRequests", team: "\<object id\>"}: listen for any new join requests for a team. This API is different from the teamJoinRequests API because it only returns the profile of the new player that joined.
 	- {type: "leaderboard", include: \['score', 'members', 'questionsSolved']}: listen to updates in the list of teams on the leaderboard. Adds additional info based on the contents of `include`.
 
-If the server 
+If the server dislikes the client's request, the server can respond with an error:
 
-## Making a request without registering a listener
+- type: “addListenerError”
+- requestId: the same integer that the client sent with the initial request
+- errorMessage: "<string enum>"
+
+Otherwise, the server responds by immediately sending an "Update" messages and sending further updates when data is updated in the database.
+
+<details>
+
+<summary><b><u>Details</u></b></summary>
+
+- Possible values of errorMessage:
+	- "UNAUTHORIZED_ACCESS": the client does not have access to view this resource (return this error if the client tries to view join requests without being the team leader)
+	- "INVALID_REQUEST": the request was invalid and did not confirm to the above API spec
+
+- Pydantic models:
+```python
+from pydantic import BaseModel
+from typing import Literal, Union
+from enum import Enum
+
+class AddListenerErrorMessage(str, Enum):
+    INVALID_REQUEST = "INVALID_REQUEST"
+    UNAUTHORIZED_ACCESS = "UNAUTHORIZED_ACCESS"
+
+class AddListenerError(BaseModel):
+    type: Literal["addListenerError"]
+    requestId: int
+    errorMessage: AddListenerErrorMessage
+
+If the server dislikes the client's request, the server can respond with an error:
+
+- type: “addListenerError”
+- requestId: the same integer that the client sent with the initial request
+- errorMessage: "<string enum>"
+
+Otherwise, the server responds by immediately sending an "Update" messages and sending further updates when data is updated in the database.
+
+<details>
+
+<summary><b><u>Details</u></b></summary>
+
+- Possible values of errorMessage:
+	- "UNAUTHORIZED_ACCESS": the client does not have access to view this resource (return this error if the client tries to view join requests without being the team leader)
+	- "INVALID_REQUEST": the request was invalid and did not confirm to the above API spec
+
+- Pydantic models:
+```python
+from pydantic import BaseModel
+from typing import Literal, Union
+from enum import Enum
+
+class AddListenerErrorMessage(str, Enum):
+    INVALID_REQUEST = "INVALID_REQUEST"
+    UNAUTHORIZED_ACCESS = "UNAUTHORIZED_ACCESS"
+
+class AddListenerError(BaseModel):
+    type: Literal["addListenerError"]
+    requestId: int
+    errorMessage: AddListenerErrorMessage
+
+InitResponseMessage = Union[InitResponseSuccess, InitResponseFailure]
+```
+
+</details>
+
+InitResponseMessage = Union[InitResponseSuccess, InitResponseFailure]
+```
+
+</details>
+
+
+## [optional] Making a request without registering a listener
 
 The client can make a request directly without listening to future updates by using the "getData" method. Otherwise, the syntax is the same. In response to a getData, the server sends exactly one "update/sync" message.
+
+This is optional because we could technically implement the same functionality with regular HTTP requests. I would say that this seems better because we only have to maintain one schema instead of two (+ performance improvements).
 
 - type: “getData”
 - requestId: see above
@@ -119,8 +192,11 @@ The client can make a request directly without listening to future updates by us
 	- {type: "upcomingHunts"}: listen for upcoming hunts
 	- {type: "huntTeams", includeMembers: \<boolean\>, include: \['members', 'memberProfiles', 'questionsSolvedData']}: listen for teams currently in the hunt
 	- {type: "huntTeam", team: "\<object id\>", include: \['members',  'memberProfiles', 'questionsSolved']}: listen for teams currently in the hunt. Also return additional info based on the contents of `include`.
-	- {type: "teamJoinRequests", include: \['score', 'members', 'memberProfiles', 'questionsSolved']}: listen to updates in the list of teams on the leaderboard. Adds additional info based on the contents of `include`.
+	- {type: "teamJoinRequests", team: "\<object id\>"}: listen to the current set of join requests for a team. Returns the profile of each player on the list of join requests. This API must validate first that the user that originally authenticated under this socket does in fact have access to view the join requests for the team mentioned.
+	- {type: "newTeamJoinRequests", team: "\<object id\>"}: listen for any new join requests for a team. This API is different from the teamJoinRequests API because it only returns the profile of the new player that joined.
 	- {type: "leaderboard", include: \['score', 'members', 'questionsSolved']}: listen to updates in the list of teams on the leaderboard. Adds additional info based on the contents of `include`.
+
+If the server dislikes the client's request, the server can respond with the same error as above (for the streaming version). No schema changes required.
 
 ## Updates
 
