@@ -36,13 +36,15 @@ The client starts by setting up a websocket using the secure websocket protocol 
 
 - We can add further things to this as we go
 - Pydantic model:
-<pre>
+```python
+from pydantic import BaseModel
+from typing import Literal
 class HuntData(BaseModel):
     type: Literal["init"]
     version: int
     authToken: str
     huntId: str
-</pre>
+```
 
 </details>
 
@@ -67,6 +69,26 @@ After a failure response, the server terminates the connection. The below messag
 	- "INVALID_TOKEN": the client's auth token is invalid
 	- "UPGRADE_API_VERSION": the version that the client requested is too old to be supported
 	- "INVALID_API_VERSION": the version that the client requested never existed
+- Pydantic models:
+```python
+from pydantic import BaseModel
+from typing import Literal
+from enum import Enum
+
+class InitResponseBase(BaseModel):
+    type: Literal["initResponse"]
+    success: bool
+class InitResponseSuccess(InitResponseBase):
+    pass
+class ErrorMessage(str, Enum):
+    INVALID_REQUEST = "INVALID_REQUEST"
+    INVALID_TOKEN = "INVALID_TOKEN"
+    UPGRADE_API_VERSION = "UPGRADE_API_VERSION"
+    INVALID_API_VERSION = "INVALID_API_VERSION"
+class InitResponseFailure(InitResponseBase):
+    errorMessage: ErrorMessage
+
+```
 
 </details>
 
