@@ -280,6 +280,8 @@ class HomePage extends StatelessWidget {
 }
 ```
 
+Note how all that is necessary is to wrap the existing UI in a StreamBuilder widget and write a function to convert from the data object to a Flutter widget tree.
+
 ### Server-Side
 
 - We can use MongoDB change streams to stream changes from the database. This replaces older solutions for doing so, such as "tailing the oplog." See https://www.mongodb.com/docs/manual/changeStreams/.
