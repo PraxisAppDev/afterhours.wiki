@@ -13,10 +13,10 @@
 	- We can also still use Pydantic on the server side and Dart on the client side to create data models.
 
 ## Data Structures
-- It is important that we use the secure websocket protocol (`wss://`).
+- It is important that we use the secure websocket protocol (`wss://`) as opposed to `ws://`.
 - All data sent across the socket must be a valid JSON object. It should ideally be possible to display this data directly without making more requests.
 - Most messages sent through the socket has the following fields (and maybe others)
-	- `type (string ENUM)`: the type of message being sent
+	- `type (string ENUM)`: the type of message being sent. Message types not understood by the client/server are to be ignored.
 	- `requestId (integer)`: disambiguates different listeners happening simultaneously. Exempted in specific “initialization” requests. Decided by the client, and must be unique for each request.
 
 ## Initialization
@@ -28,7 +28,8 @@ The client starts by setting up a websocket using the secure websocket protocol 
 - type: “init”
 - version: 1
 - authToken: “\<a JWT token\>”
-- huntId: “\<the ObjectID of the hunt, as a string\>”
+- huntId: “\<the MongoDB ObjectID of the hunt, as a string\>”
+- protocolExtensions: [] or ['partialSync']
 
 <details>
 
@@ -44,6 +45,7 @@ class InitMessage(BaseModel):
     version: int
     authToken: str
     huntId: str
+    protocolExtensions: List[str]
 ```
 
 </details>
@@ -53,12 +55,11 @@ class InitMessage(BaseModel):
 - success
 	- `type` (`string ENUM`): “initResponse”
 	- `success` (`bool`): true
+        - `protocolExtensions` (`List<string>`): <the same list sent by the client, excluding things that the server does not support>
 - failure
 	- `type` (`string ENUM`): “initResponse”
 	- `success` (`bool`): false
 	- `errorMessage` (`string ENUM`): “\<error message>”
-
-After a failure response, the server terminates the connection. The below messages can be sent if the server sends a success response.
 
 <details>
 
@@ -93,6 +94,8 @@ InitResponseMessage = Union[InitResponseSuccess, InitResponseFailure]
 
 </details>
 
+After a failure response, the server terminates the connection. Messages defined below can be sent if the server sends a success response.
+
 ## Making a request / registering a listener
 
 The client can register a listener by sending the following message 
@@ -122,6 +125,7 @@ Otherwise, the server responds by immediately sending an "Update" messages and s
 - Possible values of errorMessage:
 	- "UNAUTHORIZED_ACCESS": the client does not have access to view this resource (return this error if the client tries to view join requests without being the team leader)
 	- "INVALID_REQUEST": the request was invalid and did not confirm to the above API spec
+	- "REPEATED_REQUEST_ID": the requestId was not unique. Whether the server actually chooses to send an error message in the case of REPEATED_REQUEST_ID is an implementation detail.
 
 - Pydantic models:
 ```python
@@ -160,9 +164,39 @@ If the server dislikes the client's request, the server can respond with the sam
 
 ## Updates
 
-The server can send the full data of an update to a client 
+The server can send the full data of an update to a client by sending an `update/sync` message.
+
+- type: “update/sync”
+- requestId: whatever the client sent
+- data: <any>
+
+
+### [Optional] Partial Sync
+
+If the server has already attempted to sync data, the server can update the synced data on the client side directly without resending the full dataset. I doubt this will ever be implemented on the server/client side, it has some performance benefits at the cost of dev time. I'm personally too lazy to implement it but wanted to spec it out. `update/partialSync` messages may only be sent if the client includes `partialSync` in their `protocolExtensions` list.
+
+- type: “update/partialSync”
+- requestId: whatever the client sent
+- update:
+	- {type: "insert", index: 5, value: {type: "joinRequest", memberId: 1237841243, memberName: "John Doe", memberProfile: <profile data>}}
+	- {type: "update", index: 5, value: {type: "joinRequest", memberId: 1237841243, memberName: "John Doe", memberProfile: <profile data>}}
+
 
 ## Disconnecting
 
-- Normally when the client disconnects, the server receives a disconnect event which it can handle.
-- The server does not need to retain any data
+- Normally when the client disconnects, the server receives a disconnect event that it can handle.
+- Clients could disconnect due to internet loss, in which case the server does not recieve the disconnect packet
+    - To mitigate this, the server should send a WebSocket ping every \[implementation detail, no more than 5 ideally] seconds, which will (automatically) be responded to by a “pong” on the client side. If the client does not respond to the pong for \[implementation detail, no more than 5 ideally] seconds, the server can consider the WebSocket connection “dead” and terminate it.
+- The team leader disconnecting (either by explicitly closing the WebSocket connection or by disconnecting and having the connection time out)  could result in the server re-assigning the team leader within the database to be someone else. The server may want to wait for a short period \[implementation detail, no more than 60 ideally] to check if the team leader reconnects via a separate WebSocket.
+- The server does not need to retain any data from a client session after the client disconnects. The client will re-establish any prior requests it had prior to disconnecting.
+
+
+## Implementation Notes
+
+### Dart
+
+Dart 
+
+### Server-Side
+
+Our 
