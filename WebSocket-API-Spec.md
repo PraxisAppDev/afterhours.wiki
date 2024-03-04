@@ -60,7 +60,7 @@ class InitMessage(BaseModel):
 * failure
        * `type` (`string ENUM`): “initResponse”
        * `success` (`bool`): false
-       * `errorMessage` (`string ENUM`): “\<error message>”
+       * `errorMessage` (`string ENUM`): “\<error message\>”
 
 
 <details>
