@@ -52,17 +52,15 @@ class InitMessage(BaseModel):
 
 **The server responds with one of:**
 
-- success
+* success
+       * `type` (`string ENUM`): “initResponse”
+       * `success` (`bool`): true
+       * `protocolExtensions` (`List<string>`): \<list of protocol extensions the server supports\>
 
-       - `type` (`string ENUM`): “initResponse”
-       - `success` (`bool`): true
-       - `protocolExtensions` (`List<string>`): \<list of protocol extensions the server supports\>
-
-- failure
-
-       - `type` (`string ENUM`): “initResponse”
-       - `success` (`bool`): false
-       - `errorMessage` (`string ENUM`): “\<error message>”
+* failure
+       * `type` (`string ENUM`): “initResponse”
+       * `success` (`bool`): false
+       * `errorMessage` (`string ENUM`): “\<error message>”
 
 
 <details>
