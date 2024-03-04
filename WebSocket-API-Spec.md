@@ -9,7 +9,7 @@
 - Stick with data formats everyone on the team can be expected to know about
 
 **Potential (but minor) disadvantages of the below approach:**
-- Our OpenAPI docs will not allow making requests through the websocket handler directly as they do for other regular handlers, mostly because OpenAPI doesn’t really support any non-janky forms of duplex async communication. There aren’t many ways around this. That said, the OpenAPI spec will mention a websocket endpoint with some version of this document embedded or linked, so very little is lost.
+- Our OpenAPI docs will not allow making requests through the websocket handler directly as they do for other regular handlers, mostly because OpenAPI doesn’t really support any non-janky forms of full-duplex async communication. There aren’t many ways around this. That said, the OpenAPI spec will mention a websocket endpoint with some version of this document embedded or linked, so very little is lost.
 	- We can also still use Pydantic on the server side and Dart on the client side to create data models.
 
 ## Data Structures
