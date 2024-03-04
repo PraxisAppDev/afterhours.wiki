@@ -150,7 +150,7 @@ class AddListenerError(BaseModel):
 
 The client can make a request directly without listening to future updates by using the "getData" method. Otherwise, the syntax is the same. In response to a getData, the server sends exactly one "update/sync" message.
 
-This is optional because we could technically implement the same functionality with regular HTTP requests. I would say that this seems better because we only have to maintain one schema instead of two (+ code reuse on client-side, performance improvements). I can see arguments for the other side though.
+This is optional because we could technically implement the same functionality with regular HTTP requests. One argument for this is that we only have to maintain one schema instead of two (+ code reuse on client-side, performance improvements). I can see arguments for the other side though.
 
 - type: “getData”
 - requestId: see above
