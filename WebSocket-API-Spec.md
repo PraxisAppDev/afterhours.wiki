@@ -29,7 +29,7 @@ The client starts by setting up a websocket using the secure websocket protocol 
 - version: 1
 - authToken: “\<a JWT token\>”
 - huntId: “\<the MongoDB ObjectID of the hunt, as a string\>”
-- protocolExtensions: [] or ['partialSync']
+- protocolExtensions: any subset of ['partialSync', 'getData'], in any order
 
 <details>
 
@@ -55,7 +55,7 @@ class InitMessage(BaseModel):
 - success
 	- `type` (`string ENUM`): “initResponse”
 	- `success` (`bool`): true
-        - `protocolExtensions` (`List<string>`): <the same list sent by the client, excluding things that the server does not support>
+        - `protocolExtensions` (`List<string>`): <list of protocol extensions the server supports>
 - failure
 	- `type` (`string ENUM`): “initResponse”
 	- `success` (`bool`): false
@@ -170,6 +170,13 @@ The server can send the full data of an update to a client by sending an `update
 - requestId: whatever the client sent
 - data: <any>
 
+<details>
+
+<summary><b><u>Details</u></b></summary>
+
+- We can borrow the models for this from the schema for the Hunts database. Some data may need to be removed or rearranged.
+
+</details>
 
 ### [Optional] Partial Sync
 
@@ -177,9 +184,10 @@ If the server has already attempted to sync data, the server can update the sync
 
 - type: “update/partialSync”
 - requestId: whatever the client sent
-- update:
+- update: \<a list of objects\>
 	- {type: "insert", index: 5, value: {type: "joinRequest", memberId: 1237841243, memberName: "John Doe", memberProfile: <profile data>}}
 	- {type: "update", index: 5, value: {type: "joinRequest", memberId: 1237841243, memberName: "John Doe", memberProfile: <profile data>}}
+	- {type: "delete", index: 5, value: {type: "joinRequest", memberId: 1237841243, memberName: "John Doe", memberProfile: <profile data>}}
 
 
 ## Disconnecting
