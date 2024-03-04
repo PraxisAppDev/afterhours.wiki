@@ -205,8 +205,14 @@ If the server has already attempted to sync data, the server can update the sync
 
 ### Dart
 
-Dart 
+Dart has a feature called Streams and StreamBuilders that will make using the API in the UI very easy once the API itself is built. Specifically, it looks something like this.
 
 ### Server-Side
 
-Our 
+- We can use MongoDB change streams to stream changes from the database. This replaces older solutions for doing so, such as "tailing the oplog." See https://www.mongodb.com/docs/manual/changeStreams/.
+    - Whether data from the database is "re-fetched" or not upon changes is an implementation detail. This seems like a reasonable way to implement it and save dev time however.
+- There isn't really an upper bound on the number of change streams on a MongoDB databse and they are relatively lightweight, so performance is unlikely to be a problem for us here.
+
+- WebSockets are implemented as in https://fastapi.tiangolo.com/advanced/websockets/#await-for-messages-and-send-messages
+- You will likely not need to keep track of WebSocket connections explicitly. Use Python's async/await features to implicitly keep track of WebSockets. If you find yourself passing WebSocket objects around or storing them in some global data structure (instead of using async/await), your solution to the problem is unlikely to be the simplest one.
+- See https://fastapi.tiangolo.com/advanced/testing-websockets/ for information on testing WebSockets
