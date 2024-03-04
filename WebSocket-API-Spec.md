@@ -107,9 +107,9 @@ The client can register a listener by sending the following message
 - listenTo: one of the below
 	- {type: "upcomingHunts"}: listen for upcoming hunts
 	- {type: "huntTeams", includeMembers: \<boolean\>, include: \['members', 'memberProfiles', 'questionsSolvedData']}: listen for teams currently in the hunt
-	- {type: "huntTeam", team: "\<object id\>", include: \['members',  'memberProfiles', 'questionsSolved']}: listen for teams currently in the hunt. Also return additional info based on the contents of `include`.
-	- {type: "teamJoinRequests", team: "\<object id\>"}: listen to the current set of join requests for a team. Returns the profile of each player on the list of join requests. This API must validate first that the user that originally authenticated under this socket does in fact have access to view the join requests for the team mentioned.
-	- {type: "newTeamJoinRequests", team: "\<object id\>"}: listen for any new join requests for a team. This API is different from the teamJoinRequests API because it only returns the profile of the new player that joined.
+	- {type: "huntTeam", team: "\<object id\>", include: \['members',  'memberProfiles']}: listen for teams currently in the hunt. Also return additional info based on the contents of `include`.
+	- {type: "huntQuestionStatus", team: "\<object id\>", include: \['question', 'hintsRequested'\]}: listen for the current question status, optionally including the question itself and the hints that the team has requested (only the hints that the team has explicitly requested)
+	- {type: "teamJoinRequests", team: "\<object id\>"}: listen to the current set of join requests for a team. Returns the profile of each player on the list of join requests. This API must validate first that the user that originally authenticated under this socket does in fact have access to view the join requests for the team mentioned (i.e. is the team leader). This is a good first candidate for `partialSync` if it gets implemented, but I don't think it needs to use partialSync.
 	- {type: "leaderboard", include: \['score', 'members', 'questionsSolved']}: listen to updates in the list of teams on the leaderboard. Adds additional info based on the contents of `include`.
 
 If the server dislikes the client's request, the server can respond with an error:
@@ -150,16 +150,16 @@ class AddListenerError(BaseModel):
 
 The client can make a request directly without listening to future updates by using the "getData" method. Otherwise, the syntax is the same. In response to a getData, the server sends exactly one "update/sync" message.
 
-This is optional because we could technically implement the same functionality with regular HTTP requests. I would say that this seems better because we only have to maintain one schema instead of two (+ code reuse on client-side, performance improvements).
+This is optional because we could technically implement the same functionality with regular HTTP requests. I would say that this seems better because we only have to maintain one schema instead of two (+ code reuse on client-side, performance improvements). I can see arguments for the other side though.
 
 - type: “getData”
 - requestId: see above
 - listenTo: one of the below
 	- {type: "upcomingHunts"}: listen for upcoming hunts
 	- {type: "huntTeams", includeMembers: \<boolean\>, include: \['members', 'memberProfiles', 'questionsSolvedData']}: listen for teams currently in the hunt
-	- {type: "huntTeam", team: "\<object id\>", include: \['members',  'memberProfiles', 'questionsSolved']}: listen for teams currently in the hunt. Also return additional info based on the contents of `include`.
-	- {type: "teamJoinRequests", team: "\<object id\>"}: listen to the current set of join requests for a team. Returns the profile of each player on the list of join requests. This API must validate first that the user that originally authenticated under this socket does in fact have access to view the join requests for the team mentioned.
-	- {type: "newTeamJoinRequests", team: "\<object id\>"}: listen for any new join requests for a team. This API is different from the teamJoinRequests API because it only returns the profile of the new player that joined.
+	- {type: "huntTeam", team: "\<object id\>", include: \['members',  'memberProfiles']}: listen for teams currently in the hunt. Also return additional info based on the contents of `include`.
+	- {type: "huntQuestionStatus", team: "\<object id\>", include: \['question', 'hintsRequested'\]}: listen for the current question status, optionally including the question itself and the hints that the team has requested (only the hints that the team has explicitly requested)
+	- {type: "teamJoinRequests", team: "\<object id\>"}: listen to the current set of join requests for a team. Returns the profile of each player on the list of join requests. This API must validate first that the user that originally authenticated under this socket does in fact have access to view the join requests for the team mentioned (i.e. is the team leader).
 	- {type: "leaderboard", include: \['score', 'members', 'questionsSolved']}: listen to updates in the list of teams on the leaderboard. Adds additional info based on the contents of `include`.
 
 If the server dislikes the client's request, the server can respond with the same error as above (for the streaming version). No schema changes required.
