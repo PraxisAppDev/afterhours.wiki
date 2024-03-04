@@ -137,6 +137,8 @@ class AddListenerError(BaseModel):
     type: Literal["addListenerError"]
     requestId: int
     errorMessage: AddListenerErrorMessage
+```
+</details>
 
 If the server dislikes the client's request, the server can respond with an error:
 
