@@ -140,53 +140,11 @@ class AddListenerError(BaseModel):
 ```
 </details>
 
-If the server dislikes the client's request, the server can respond with an error:
-
-- type: “addListenerError”
-- requestId: the same integer that the client sent with the initial request
-- errorMessage: "<string enum>"
-
-Otherwise, the server responds by immediately sending an "Update" messages and sending further updates when data is updated in the database.
-
-<details>
-
-<summary><b><u>Details</u></b></summary>
-
-- Possible values of errorMessage:
-	- "UNAUTHORIZED_ACCESS": the client does not have access to view this resource (return this error if the client tries to view join requests without being the team leader)
-	- "INVALID_REQUEST": the request was invalid and did not confirm to the above API spec
-
-- Pydantic models:
-```python
-from pydantic import BaseModel
-from typing import Literal, Union
-from enum import Enum
-
-class AddListenerErrorMessage(str, Enum):
-    INVALID_REQUEST = "INVALID_REQUEST"
-    UNAUTHORIZED_ACCESS = "UNAUTHORIZED_ACCESS"
-
-class AddListenerError(BaseModel):
-    type: Literal["addListenerError"]
-    requestId: int
-    errorMessage: AddListenerErrorMessage
-
-InitResponseMessage = Union[InitResponseSuccess, InitResponseFailure]
-```
-
-</details>
-
-InitResponseMessage = Union[InitResponseSuccess, InitResponseFailure]
-```
-
-</details>
-
-
 ## [optional] Making a request without registering a listener
 
 The client can make a request directly without listening to future updates by using the "getData" method. Otherwise, the syntax is the same. In response to a getData, the server sends exactly one "update/sync" message.
 
-This is optional because we could technically implement the same functionality with regular HTTP requests. I would say that this seems better because we only have to maintain one schema instead of two (+ performance improvements).
+This is optional because we could technically implement the same functionality with regular HTTP requests. I would say that this seems better because we only have to maintain one schema instead of two (+ code reuse on client-side, performance improvements).
 
 - type: “getData”
 - requestId: see above
