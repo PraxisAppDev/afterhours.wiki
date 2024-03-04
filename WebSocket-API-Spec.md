@@ -205,7 +205,80 @@ If the server has already attempted to sync data, the server can update the sync
 
 ### Dart
 
-Dart has a feature called Streams and StreamBuilders that will make using the API in the UI very easy once the API itself is built. Specifically, it looks something like this.
+Dart has a feature called Streams and StreamBuilders that will make using the API in the UI very easy once the API itself is built. It looks something like this (very simple example):
+
+```dart
+// clock_stream.dart
+
+import 'dart:async';
+
+class ClockStream {
+  final bool _running = true;
+
+  Stream<String> get clockStream async* {
+    while (_running) {
+      await Future<void>.delayed(const Duration(seconds: 1));
+      DateTime now = DateTime.now();
+      yield "${now.hour} : ${now.minute} : ${now.second}";
+    }
+  }
+}
+
+
+// main.dart
+
+import 'package:flutter/material.dart';
+import 'clock_stream.dart'; // Import the ClockStream class
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Real-time Clock App',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+      ),
+      home: const HomePage(),
+    );
+  }
+}
+
+class HomePage extends StatelessWidget {
+  const HomePage({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    final clockStream = ClockStream().clockStream; // Initialize the stream
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Real-time Clock App'),
+      ),
+      body: Center(
+        child: StreamBuilder<String>(
+          stream: clockStream,
+          builder: (context, AsyncSnapshot<String> snapshot) {
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return const CircularProgressIndicator();
+            }
+            return Text(
+              snapshot.data ?? '',
+              style: TextStyle(fontSize: 24),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+```
 
 ### Server-Side
 
