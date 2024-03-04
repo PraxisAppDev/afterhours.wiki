@@ -205,7 +205,7 @@ If the server has already attempted to sync data, the server can update the sync
 
 ### Dart
 
-Dart has a feature called Streams and StreamBuilders that will make using the API in the UI very easy once the API itself is built. It looks something like this (very simple example):
+Dart has a feature called Streams and StreamBuilders that will make using the API in the UI very easy once the API itself is built. It looks something like this (very simple example, ai-generated/rewritten):
 
 ```dart
 // clock_stream.dart
