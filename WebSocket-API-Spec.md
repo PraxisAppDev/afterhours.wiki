@@ -146,7 +146,7 @@ class AddListenerError(BaseModel):
 ```
 </details>
 
-## [extension] Making a request without registering a listener
+## [optional extension] Making a request without registering a listener
 
 The client can make a request directly without listening to future updates by using the "getData" method. Otherwise, the syntax is the same. In response to a getData, the server sends exactly one "update/sync" message.
 
@@ -180,7 +180,7 @@ The server can send the full data of an update to a client by sending an `update
 
 </details>
 
-### [extension] Partial Sync
+### [optional extension] Partial Sync
 
 If the server has already attempted to sync data, the server can update the synced data on the client side directly without resending the full dataset. I doubt this will ever be implemented on the server/client side, it has some performance benefits at the cost of dev time. I'm personally too lazy to implement it but wanted to spec it out. `update/partialSync` messages may only be sent if the client includes `partialSync` in their `protocolExtensions` list.
 
