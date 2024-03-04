@@ -170,7 +170,7 @@ The server can send the full data of an update to a client by sending an `update
 
 - type: “update/sync”
 - requestId: whatever the client sent
-- data: <any>
+- data: \<any\>
 
 <details>
 
