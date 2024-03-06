@@ -697,6 +697,17 @@ from typing import List, Optional, Union
 from pydantic import BaseModel, Field
 from datetime import datetime
 
+class HuntLocationPointAndRadius(BaseModel):
+    type: str = Field(..., description="The type of geofence. Must be 'Point and Radius'")
+    coordinates: List[float] = Field(
+        ..., 
+        description="The coordinates of the center. Must have exactly 2 points, which are a pair of (longitude, latitude)"
+    )
+    radius: float = Field(
+        ...,
+        description="The radius from the center, in meters"
+    )
+
 class HuntLocationGeoJSONPolygon(BaseModel):
     type: str = Field(..., description="The type of geofence. Must be 'Polygon'")
     coordinates: List[List[List[float]]] = Field(
