@@ -63,6 +63,33 @@
                         "description": "The geofence that defines the area in which the hunt can be joined. A subset of the GeoJSON format that supports only Polygon types.",
                         "oneOf": [
                             {
+                                "title": "Point and Radius",
+                                "type": "object",
+                                "required": [
+                                    "type",
+                                    "coordinates",
+                                    "radius"
+                                ],
+                                "properties": {
+                                    "type": {
+                                        "type": "string",
+                                        "enum": [
+                                            "Point and Radius"
+                                        ]
+                                    },
+                                    "coordinates": {
+                                        "type": "array",
+                                        "minItems": 2,
+                                        "items": {
+                                            "type": "number"
+                                        }
+                                    },
+                                    "radius": {
+                                        "type": "number"
+                                    }
+                                }
+                            },
+                            {
                                 "title": "GeoJSON Polygon",
                                 "type": "object",
                                 "required": [
