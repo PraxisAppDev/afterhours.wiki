@@ -121,10 +121,17 @@
                             "maxLength": 32768,
                             "description": "The text of the question or puzzle that the teams must solve. Accessible on the question screen, visible under the title of the question. If no description is provided, no description will be visible."
                         },
-                        "clues": {
+                        "imageUrl": {
+                            "type": "string",
+                            "optional": false,
+                            "minLength": 1,
+                            "maxLength": 32768,
+                            "description": "The URL of the image. Accessible on the question screen, visible under the title of the question. If no description is provided, no description will be visible."
+                        },
+                        "hints": {
                             "type": "array",
                             "optional": false,
-                            "description": "The clues that are available to the teams for this question. The order of the clues in this array determines the order in which they will be presented to the teams. Clues should NOT be necessary for solving the question.",
+                            "description": "The honts that are available to the teams for this question. The order of the hints in this array determines the order in which they will be presented to the teams. Hints should NOT be necessary for solving the question.",
                             "items": {
                                 "type": "object",
                                 "properties": {
@@ -138,19 +145,19 @@
                                                         "string"
                                                     ],
                                                     "optional": false,
-                                                    "description": "The type of clue. Determines what other properties are required."
+                                                    "description": "The type of hint. Determines what other properties are required."
                                                 },
                                                 "text": {
                                                     "type": "string",
                                                     "optional": false,
                                                     "minLength": 1,
                                                     "maxLength": 32768,
-                                                    "description": "The text of the clue. Accessible on the question screen, visible under the title of the question. If no description is provided, no description will be visible."
+                                                    "description": "The text of the hint. Accessible on the question screen, visible under the title of the question. If no description is provided, no description will be visible."
                                                 },
                                                 "penalty": {
                                                     "type": "double",
                                                     "optional": true,
-                                                    "description": "The number of points that will be deducted from the points awarded for the question if the team views this clue. If not provided, the clue will not have a penalty. If provided, the penalty must be a positive number."
+                                                    "description": "The number of points that will be deducted from the points awarded for the question if the team views this hint. If not provided, the hint will not have a penalty. If provided, the penalty must be a positive number."
                                                 }
                                             }
                                         },
@@ -163,7 +170,7 @@
                                                         "image"
                                                     ],
                                                     "optional": false,
-                                                    "description": "The type of clue. Determines what other properties are required."
+                                                    "description": "The type of hint. Determines what other properties are required."
                                                 },
                                                 "imageUrl": {
                                                     "type": "string",
@@ -175,7 +182,7 @@
                                                 "penalty": {
                                                     "type": "double",
                                                     "optional": true,
-                                                    "description": "The number of points that will be deducted from the points awarded for the question if the team views this clue. If not provided, the clue will not have a penalty. If provided, the penalty must be a positive number."
+                                                    "description": "The number of points that will be deducted from the points awarded for the question if the team views this hint. If not provided, the clue will not have a penalty. If provided, the penalty must be a positive number."
                                                 }
                                             }
                                         }
