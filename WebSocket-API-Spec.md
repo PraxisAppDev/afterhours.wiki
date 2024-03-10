@@ -297,3 +297,149 @@ Note how all that is necessary is to wrap the existing UI in a StreamBuilder wid
 - WebSockets are implemented as in https://fastapi.tiangolo.com/advanced/websockets/#await-for-messages-and-send-messages
 - You will likely not need to keep track of WebSocket connections explicitly. Use Python's async/await features to implicitly keep track of WebSockets. If you find yourself passing WebSocket objects around or storing them in some global data structure (instead of using async/await), your solution to the problem is unlikely to be the simplest one.
 - See https://fastapi.tiangolo.com/advanced/testing-websockets/ for information on testing WebSockets
+
+# Sample Protocol Exchange
+
+client -> server
+```json
+{
+  "type": "init",
+  "version": 1,
+  "authToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c",
+  "huntId": "627e16d11dbc57e08645d88c",
+  "protocolExtensions": []
+}
+```
+server -> client
+```json
+{
+  "type": "initResponse",
+  "success": true,
+  "protocolExtensions": []
+}
+```
+client -> server
+```json
+{
+  "type": "addListener",
+  "requestId": 1,
+  "listenTo": {
+    "type": "teamJoinRequests",
+    "team": "<not my team's ObjectID>"
+  }
+}
+```
+server -> client
+```json
+{
+  "type": "addListenerError",
+  "requestId": 1,
+  "errorMessage": "UNAUTHORIZED_ACCESS"
+}
+```
+client -> server
+```json
+{
+  "type": "addListener",
+  "requestId": 2,
+  "listenTo": {
+    "type": "huntTeams",
+    "include": [
+      "members",
+      "memberProfiles",
+      "questionsSolvedData"
+    ]
+  }
+}
+```
+server -> client
+```json
+{
+  "type": "update/sync",
+  "requestId": 2,
+  "data": [
+    {
+      "id": "627e16d11dbc57e08645d88d",
+      "name": "Team 1",
+      "members": <name and member info>,
+      "memberProfiles": <profiles of each of the members>,
+      "questionsSolvedData": <borrow this verbatim from the database docs>
+    }
+  ]
+}
+```
+[the teams update on the backend]
+server -> client
+```json
+{
+  "type": "update/sync",
+  "requestId": 2,
+  "data": [
+    {
+      "id": "627e16d11dbc57e08645d88d",
+      "name": "Team 1",
+      "members": <name and member info>,
+      "memberProfiles": <profiles of each of the members>,
+      "questionsSolvedData": <borrow this verbatim from the database docs>
+    },
+    {
+      "id": "627e16d11dbc57e08645d88d",
+      "name": "Team 2",
+      "members": <name and member info>,
+      "memberProfiles": <profiles of each of the members>,
+      "questionsSolvedData": <borrow this verbatim from the database docs>
+    }
+  ]
+}
+```
+client -> server
+```json
+{
+  "type": "addListener",
+  "requestId": 3,
+  "listenTo": {
+    "type": "teamJoinRequests",
+    "team": "<my team's ObjectID>"
+  }
+}
+```
+server -> client
+```json
+{
+  "type": "update/sync",
+  "requestId": 3,
+  "data": [
+    {
+      "id": "627e16d11dbc57e08645d88d",
+      "profile": <borrow this from the database docs>
+    }
+  ]
+}
+```
+[a new person requests to join the team]
+server -> client
+```json
+{
+  "type": "update/sync",
+  "requestId": 3,
+  "data": [
+    {
+      "id": "627e16d11dbc57e08645d88d",
+      "profile": <borrow this from the database docs>
+    },
+    {
+      "id": "627e16d11dbc57e08645d88d",
+      "profile": <borrow this from the database docs>
+    }
+  ]
+}
+```
+[a new team joins the hunt]
+server -> client
+```json
+{
+  "type": "deregisterListener",
+  "requestId": 2
+}
+```
+[a new team joins the hunt, nothing gets sent]
