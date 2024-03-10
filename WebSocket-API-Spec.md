@@ -191,6 +191,12 @@ If the server has already attempted to sync data, the server can update the sync
 	- {type: "update", index: 5, value: {type: "joinRequest", memberId: 1237841243, memberName: "John Doe", memberProfile: <profile data>}}
 	- {type: "delete", index: 5, value: {type: "joinRequest", memberId: 1237841243, memberName: "John Doe", memberProfile: <profile data>}}
 
+## Deregistering a listener
+
+A client can cancel any particular listener by sending a "deregister" message like this (no additional data sent):
+
+- type: “deregister”
+- requestId: whatever the client originally sent for this request
 
 ## Disconnecting
 
