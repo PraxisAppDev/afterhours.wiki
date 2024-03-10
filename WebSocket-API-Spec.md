@@ -369,6 +369,7 @@ server -> client
 }
 ```
 [the teams update on the backend]
+
 server -> client
 ```json
 {
@@ -417,6 +418,7 @@ server -> client
 }
 ```
 [a new person requests to join the team]
+
 server -> client
 ```json
 {
@@ -435,6 +437,7 @@ server -> client
 }
 ```
 [a new team joins the hunt]
+
 server -> client
 ```json
 {
