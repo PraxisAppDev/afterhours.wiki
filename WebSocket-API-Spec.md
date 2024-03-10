@@ -195,7 +195,7 @@ If the server has already attempted to sync data, the server can update the sync
 
 A client can cancel any particular listener by sending a "deregister" message like this (no additional data sent):
 
-- type: “deregister”
+- type: “deregisterListener”
 - requestId: whatever the client originally sent for this request
 
 ## Disconnecting
