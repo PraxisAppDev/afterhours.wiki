@@ -14,7 +14,7 @@
 
 ## Data Structures
 - It is important that we use the secure websocket protocol (`wss://`) as opposed to `ws://`.
-- All data sent across the socket must be a valid JSON object. It should ideally be possible to display this data directly without making more requests.
+- All data sent across the socket must be a valid JSON object. It should ideally be possible to display this data directly without making more requests. If we're really squeezing performance out of the protocol, we can use the binary format MessagePack (https://msgpack.org/), but that's likely a bit overkill.
 - Most messages sent through the socket has the following fields (and maybe others)
 	- `type (string ENUM)`: the type of message being sent. Message types not understood by the client/server are to be ignored.
 	- `requestId (integer)`: disambiguates different listeners happening simultaneously. Exempted in specific “initialization” requests. Decided by the client, and must be unique for each request.
